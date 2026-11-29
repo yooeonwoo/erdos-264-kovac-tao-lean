@@ -1,51 +1,75 @@
 version: v0.4
 project:
   name: Erdős Problem 264 — irrationality sequences
-  description: >
-    Lean proofs of the four solved statements for bounded additive integer
-    perturbations of reciprocal series. These include the exponential
-    counterexample, the double-exponential example, the squared-tail
-    obstruction, and the existence theorem for prescribed growth.
-  authors: ["Eonwoo Yoo (yooeonwoo)"]
-  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  description: 'Lean proofs of the four solved statements for bounded additive integer perturbations of
+    reciprocal series. These include the exponential counterexample, the double-exponential example, the
+    squared-tail obstruction, and the existence theorem for prescribed growth.
+
+    '
+  authors:
+  - Eonwoo Yoo (yooeonwoo)
+  responsible_maintainers:
+  - Eonwoo Yoo (yooeonwoo)
   license: Apache-2.0
 repository:
   role: substantive-development
 sources:
-  - title: On several irrationality problems for Ahmes series
-    authors: [Vjekoslav Kovač, Terence Tao]
-    id: https://arxiv.org/abs/2406.17593
-    type: article
-    location: "Version 4, §2.1.3, Theorems 2.5 and 2.7, §§5–6."
-    relationship: adapts
-    note: The existence proof uses deterministic diagonalization after establishing tail uniqueness.
-  - title: Formal Conjectures — Erdős Problem 264
-    authors: [The Formal Conjectures Authors]
-    id: "FormalConjectures/ErdosProblems/264.lean at f606af160664c5a10952e9a957b100a1cd45bbeb"
-    relationship: formalizes
-    license: Apache-2.0
+- title: On several irrationality problems for Ahmes series
+  authors:
+  - Vjekoslav Kovač
+  - Terence Tao
+  id: https://arxiv.org/abs/2406.17593
+  type: article
+  location: Version 4, §2.1.3, Theorems 2.5 and 2.7, §§5–6.
+  relationship: adapts
+  note: The existence proof uses deterministic diagonalization after establishing tail uniqueness.
+- title: Formal Conjectures — Erdős Problem 264
+  authors:
+  - The Formal Conjectures Authors
+  id: FormalConjectures/ErdosProblems/264.lean at f606af160664c5a10952e9a957b100a1cd45bbeb
+  relationship: formalizes
+  license: Apache-2.0
 classification:
-  arxiv: [math.NT]
-  msc2020: ["11J72"]
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
 automation:
   methods:
-    - method: agent
-      framework: Codex in Orca
-      tool_setup: Lean 4 and the pinned local Mathlib API.
+  - method: agent
+    framework: Codex in Orca
+    tool_setup: Lean 4 and the pinned local Mathlib API.
+    prompting_notes: Under human maintainer direction (Eonwoo Yoo), the AI coding agent (Codex in Orca)
+      read the cited mathematical sources and pinned upstream statements and drafted the original Lean
+      4 proof modules, Challenge/Solution packaging, and verification scripts. The human maintainer selected
+      the target problem, supplied the statement specification and originality/standard-axiom constraints,
+      and directed packaging and verification.
+  notes: Proof modules were authored with AI assistance (Codex in Orca) under human maintainer direction
+    and verified mechanically by the Lean 4 kernel, leanchecker, and Palomar Comparator across the Lean,
+    NanoDa, and con-ron kernels.
 status:
   scope: The four solved declarations in the specified upstream revision.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: [propext, Classical.choice, Quot.sound]
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
   main_results:
-    - declaration: Erdos264.erdos_264.parts.i
-      file: Erdos264KovacTao/Negative.lean
-    - declaration: Erdos264.erdos_264.variants.example
-      file: Erdos264KovacTao/Double.lean
-    - declaration: Erdos264.erdos_264.variants.ko_tao_neg
-      file: Erdos264KovacTao/Negative.lean
-    - declaration: Erdos264.erdos_264.variants.ko_tao_pos
-      file: Erdos264KovacTao/Positive.lean
+  - declaration: Erdos264.erdos_264.parts.i
+    file: Erdos264KovacTao/Negative.lean
+  - declaration: Erdos264.erdos_264.variants.example
+    file: Erdos264KovacTao/Double.lean
+  - declaration: Erdos264.erdos_264.variants.ko_tao_neg
+    file: Erdos264KovacTao/Negative.lean
+  - declaration: Erdos264.erdos_264.variants.ko_tao_pos
+    file: Erdos264KovacTao/Positive.lean
 review:
-  status: agent-reviewed
-  notes: The upstream definition and selected theorem headers were checked byte-for-byte at the pinned revision.
+  status: self-assessed
+  reviewers:
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer (Eonwoo Yoo), who checked statement and definition
+    fidelity against the cited sources and pinned upstream declarations, Mathlib-only source originality,
+    zero-sorry completeness outside Challenge.lean, standard axioms only (propext, Classical.choice, Quot.sound),
+    and independent kernel verification via lake build, leanchecker, and Palomar Comparator (Lean, NanoDa,
+    and con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
